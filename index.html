@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>부산여행가이드</title><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;color:#1f2a37;-webkit-print-color-adjust:exact;print-color-adjust:exact;word-break:keep-all}
+.page{width:210mm;height:296.8mm;position:relative;overflow:hidden;break-after:page;background:#fff;--c:#0b6e8f;--s:#e8f4f7}
+.page:last-child{break-after:auto}
+.page.d2{--c:#c2562f;--s:#fbeee8}
+header{background:var(--c);color:#fff;padding:12mm 15mm 7mm}
+header small{font-size:9.5pt;letter-spacing:1.5px;opacity:.85;display:block}
+header h1{font-size:23pt;line-height:1.3}
+header p{font-size:10.5pt;opacity:.9}
+main{padding:6mm 15mm 0;font-size:10.5pt;line-height:1.5}
+footer{position:absolute;bottom:7mm;left:15mm;right:15mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#8a949e;border-top:1px solid #e3e7eb;padding-top:2mm}
+h2{font-size:13pt;color:var(--c);margin:5mm 0 2mm}
+h2 small{font-size:9pt;color:#777;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:2mm}
+th{background:var(--s);color:var(--c);text-align:left;padding:2mm 2.5mm;border-bottom:1.5px solid var(--c)}
+td{padding:2mm 2.5mm;border-bottom:1px solid #e3e7eb;vertical-align:top}
+table small,.small{font-size:8.5pt;color:#6b7681}
+.kv td:first-child{width:26mm;font-weight:700;color:var(--c)}
+.kv.big td{padding:2.3mm 3mm;font-size:11pt}
+.sched td{padding:3mm 2.5mm}
+.sched td:first-child{font-weight:700;color:var(--c);font-size:12pt;width:25mm}
+.sched td:last-child{color:#999;width:10mm}
+.cmp td:first-child{font-weight:700;color:var(--c);width:19mm}
+.cmp th{width:auto}
+.card{border:1px solid #dde3e8;border-left:4px solid var(--c);border-radius:2mm;padding:2.5mm 3mm 1mm;margin-top:3mm}
+.card h3{font-size:11.5pt;margin-bottom:.5mm}
+.card table{margin:0;font-size:9.8pt}
+.card td{padding:1.2mm 2mm}
+.card tr:last-child td{border-bottom:0}
+.note{background:var(--s);border-radius:2mm;padding:2.8mm 3.5mm;margin-top:3mm;font-size:9.8pt}
+.note.red{background:#fdecec}
+.note.red>b:first-child,.r{color:#c0282d}
+.note>b:first-child{margin-right:1.5mm}
+.tl{margin-bottom:1mm}
+.it{display:flex;gap:4mm}
+.t{width:21mm;text-align:right;font-weight:800;color:var(--c);font-size:12pt}
+.b{flex:1;border-left:2px solid var(--c);padding:0 0 3.5mm 5mm;position:relative}
+.b:before{content:'';position:absolute;left:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.it:last-child .b{border-color:transparent}
+.h{font-weight:700;font-size:11.5pt}
+.d{font-size:9.8pt;color:#56616c}
+ul.chk{list-style:none}
+ul.chk li{padding:1.4mm 0 1.4mm 7mm;position:relative;border-bottom:1px dashed #e3e7eb}
+ul.chk li:before{content:'';position:absolute;left:1mm;top:2.8mm;width:3.2mm;height:3.2mm;border:1.5px solid var(--c);border-radius:.6mm}
+.q{font-size:.85em;background:#fff3cd;color:#8a6100;border-radius:1mm;padding:0 1.2mm;font-weight:700;white-space:nowrap}
+.two{display:flex;gap:4mm;margin-top:3mm}
+.box{flex:1;border-radius:3mm;padding:4mm;color:#fff}
+.box.d1{background:#0b6e8f}.box.d2{background:#c2562f}
+.box small{display:block;opacity:.85}.box b{font-size:12pt}.box p{font-size:9.5pt;opacity:.9}
+.toc{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;font-size:10.3pt}
+.toc div{display:flex;justify-content:space-between;border-bottom:1px dotted #c8d0d7;padding:1.5mm 0}
+.toc i{font-style:normal;color:var(--c);font-weight:700}
+.warn{display:flex;gap:4mm;padding:4mm 0;border-bottom:1px solid #e3e7eb}
+.warn em{font-style:normal;flex:none;width:10mm;height:10mm;border-radius:50%;background:var(--c);color:#fff;font-weight:800;text-align:center;line-height:10mm}
+.warn h3{font-size:12.5pt}
+.total{background:var(--c);color:#fff;border-radius:3mm;padding:5mm;text-align:center}
+.total small{display:block;opacity:.85}.total b{font-size:24pt}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:1mm 6mm;margin-bottom:2mm}
+.links a{color:var(--c);font-size:10pt}
+.bye{margin-top:12mm;text-align:center;font-size:17pt;font-weight:800;color:var(--c)}
+main{display:flex;flex-direction:column}
+main>*{flex:0 0 auto}
+main>.tl,main>.card,main>table,main>.warn,main>ul.chk,main>.toc{flex-grow:1}
+main>.tl{display:flex;flex-direction:column}.tl>.it{flex:1 0 auto}
+main>.card{display:flex;flex-direction:column}.card>table{flex:1}
+main>ul.chk{display:flex;flex-direction:column}ul.chk li{flex:1 0 auto}
+main>.warn{align-items:center}
+.cover{background:linear-gradient(#08516b,#0b7d9c 65%,#19a0b8);color:#fff;text-align:center}
+.cover .kicker{margin-top:30mm;letter-spacing:3px;font-size:11pt;opacity:.85}
+.cover h1{font-size:58pt;line-height:1.15;margin-top:7mm}
+.cover .lead{font-size:15pt;margin-top:7mm;line-height:1.7}
+.cover svg{position:absolute;left:0;bottom:42mm;width:100%;height:91mm}
+.cover .when{position:absolute;bottom:16mm;width:100%;font-size:13pt;line-height:1.8;font-weight:700}
+</style></head><body><section class="page cover">
+<div class="kicker">BUSAN FAMILY TRIP · 1박 2일</div>
+<h1>부산여행<br>가이드</h1>
+<p class="lead">초등학생 아이와 함께하는 겨울 부산<br>시간대별 코스 안내</p>
+<svg viewBox="0 0 600 260" preserveAspectRatio="none">
+<circle cx="470" cy="70" r="42" fill="#ffd27a"/>
+<g stroke="#fff" stroke-width="3" fill="none" opacity=".9"><path d="M60 180H540"/><path d="M170 180V70M400 180V70"/><path d="M60 180Q115 170 170 70Q285 220 400 70Q455 170 540 180"/><path d="M215 180V127M260 180V142M285 180V145M310 180V142M355 180V127"/></g>
+<path d="M0 205Q50 185 100 205T200 205T300 205T400 205T500 205T600 205V260H0Z" fill="#fff" opacity=".22"/>
+<path d="M0 228Q50 208 100 228T200 228T300 228T400 228T500 228T600 228V260H0Z" fill="#fff" opacity=".35"/>
+</svg>
+<div class="when">2027 겨울판<br>부산역 · 초량 · 해운대 · 달맞이길</div>
+</section><section class="page "><header><small>OVERVIEW</small><h1>여행 한눈에 보기</h1><p>1박 2일 · 부산역에서 시작해 해운대에서 마무리</p></header><main>
+<table class="kv big"><tr><td>일정</td><td>1박 2일 겨울 코스 (토·일 기준)</td></tr><tr><td>추천</td><td>초등학생 자녀와 함께하는 가족</td></tr><tr><td>시작</td><td>1일차 07:00 부산역 도착</td></tr><tr><td>마무리</td><td>2일차 14:00 해운대 출발</td></tr><tr><td>숙소</td><td>해운대 권역 추천</td></tr><tr><td>이동</td><td>지하철·택시</td></tr></table>
+<div class="two"><div class="box d1"><small>DAY 1 · 토</small><b>부산역 → 초량 → 해운대</b><p>돼지국밥 · 초량 카페 · 아쿠아리움 · 마린시티</p></div>
+<div class="box d2"><small>DAY 2 · 일</small><b>해운대 → 달맞이길 → 귀가</b><p>국밥 · 100층 전망대 · 칼국수 · 바다뷰 카페</p></div></div>
+<h2>차례</h2><div class="toc"><div><span>출발 전 꼭 확인</span><i>3</i></div><div><span>교통 안내</span><i>4</i></div><div><span>1일차 전체 시간표</span><i>5</i></div><div><span>코스 ① 부산역의 아침</span><i>6</i></div><div><span>코스 ② 초량 카페</span><i>7</i></div><div><span>코스 ③ 점심과 해운대 이동</span><i>8</i></div><div><span>코스 ④ 아쿠아리움</span><i>9</i></div><div><span>코스 ⑤ 마린시티 카페·저녁</span><i>10</i></div><div><span>2일차 전체 시간표</span><i>11</i></div><div><span>코스 ⑥ 아침과 전망대</span><i>12</i></div><div><span>코스 ⑦ 점심·달맞이길</span><i>13</i></div><div><span>코스 ⑧ 집으로 가는 길</span><i>14</i></div><div><span>대안 카페</span><i>15</i></div><div><span>대안 식당</span><i>16</i></div><div><span>숙소 안내</span><i>17</i></div><div><span>여행 예산</span><i>18</i></div><div><span>체크리스트</span><i>19</i></div><div><span>연락처·주소·출처</span><i>20</i></div></div></main><footer><span>부산여행가이드</span><span>2</span></footer></section><section class="page "><header><small>BEFORE YOU GO</small><h1>출발 전 꼭 확인</h1><p>편안한 여행을 위한 다섯 가지</p></header><main>
+<div class="warn"><em>1</em><div><h3>돌아가는 표부터 예매</h3><p>일요일 오후, 특히 연휴에는 차표가 일찍 매진됩니다. 16시 이후 출발편을 미리 예매하세요.</p></div></div><div class="warn"><em>2</em><div><h3>이동시간은 넉넉히</h3><p>부산역·사상에서 해운대까지는 대중교통으로 약 1시간 10분이 걸립니다. 짐이 많으면 여유를 더 두세요.</p></div></div><div class="warn"><em>3</em><div><h3>영업 여부는 전화로</h3><p>영업시간·가격은 예고 없이 바뀔 수 있습니다. 20쪽의 전화번호로 확인하고 출발하세요.</p></div></div><div class="warn"><em>4</em><div><h3>아이 알레르기</h3><p>카페의 우유 메뉴, 복국·해물칼국수의 해산물을 미리 확인하세요.</p></div></div><div class="warn"><em>5</em><div><h3>주말·연휴 요금</h3><p>숙소 요금은 날짜에 따라 크게 달라집니다. 아이 추가 요금까지 포함한 총액을 확인하세요.</p></div></div>
+<div class="note "><b>정보 기준</b> 2026년 12월에 지도 서비스와 공개된 웹 정보로 정리했습니다. 업체에 직접 확인한 정보는 아니므로 방문 전에 다시 확인해 주세요.</div></main><footer><span>부산여행가이드</span><span>3</span></footer></section><section class="page "><header><small>TRANSPORT</small><h1>교통 안내</h1><p>부산 시내 이동과 돌아가는 길</p></header><main>
+<h2>대중교통 소요시간</h2>
+<table class=""><tr><th>구간</th><th>소요</th><th>방법</th></tr><tr><td>부산역 → 해운대</td><td>약 1시간 10분</td><td>지하철 1호선 → 서면 환승 → 2호선</td></tr><tr><td>해운대 → 부산역</td><td>약 1시간 10분</td><td>2호선 → 서면 환승 → 1호선</td></tr><tr><td>해운대 → 사상터미널</td><td>약 1시간 10분</td><td>2호선 사상역</td></tr><tr><td>해운대 → 노포터미널</td><td>약 1시간 15분</td><td>대중교통</td></tr></table>
+<div class="note "><b>요금</b> 지하철은 성인 교통카드 기준 1,800원 안팎입니다.</div>
+<h2>택시가 편한 구간</h2>
+<table class=""><tr><th>구간</th><th>이유</th></tr><tr><td>부산역 → 초량</td><td>오르막길</td></tr><tr><td>해운대 안 (카페·식당)</td><td>아이가 덜 걷고, 짧은 거리</td></tr><tr><td>해운대 → 마린시티·달맞이길</td><td>언덕길과 환승을 피함</td></tr></table>
+<h2>아이와 이동할 때</h2>
+<ul class="chk"><li>서면역 환승은 사람이 많으니 손을 꼭 잡습니다.</li><li>겨울 부산은 해안 바람이 강합니다. 실외 이동은 짧게 잡습니다.</li><li>출발 직전 지도 앱으로 실시간 경로를 확인합니다.</li></ul></main><footer><span>부산여행가이드</span><span>4</span></footer></section><section class="page d1"><header><small>DAY 1 · SAT</small><h1>1일차 전체 시간표</h1><p>부산역에서 시작해 해운대에서 하룻밤</p></header><main>
+<table class="sched"><tr><th>시간</th><th>일정</th><th>이동</th><th>쪽</th></tr><tr><td>07:00</td><td>부산역 도착</td><td>—</td><td>6</td></tr><tr><td>07:15</td><td><b>아침</b> 대건명가 돼지국밥</td><td>부산역 근처</td><td>6</td></tr><tr><td>08:15</td><td>부산역 주변 산책·휴식</td><td>도보</td><td>6</td></tr><tr><td>10:15</td><td>초량으로 이동</td><td>택시 약 10분</td><td>7</td></tr><tr><td>10:30</td><td><b>카페</b> 초량1941</td><td>—</td><td>7</td></tr><tr><td>11:45</td><td><b>점심</b> 영동밀면&돼지국밥</td><td>초량동</td><td>8</td></tr><tr><td>12:45</td><td>해운대로 이동</td><td>지하철 약 1시간 10분</td><td>8</td></tr><tr><td>14:00</td><td>숙소에 짐 맡기기</td><td>—</td><td>8</td></tr><tr><td>14:40</td><td><b>체험</b> 씨라이프 부산 아쿠아리움</td><td>—</td><td>9</td></tr><tr><td>17:15</td><td><b>카페</b> 모모스커피 마린시티점</td><td>택시</td><td>10</td></tr><tr><td>18:45</td><td><b>저녁</b> 금수복국 해운대 본점</td><td>—</td><td>10</td></tr><tr><td>20:00</td><td>숙소 복귀</td><td>택시</td><td>10</td></tr></table>
+<div class="note "><b>체력 팁</b> 지하철 이동은 아이의 휴식 시간입니다. 지치면 17:15 카페를 건너뛰고 일찍 저녁을 드세요.</div></main><footer><span>부산여행가이드</span><span>5</span></footer></section><section class="page d1"><header><small>COURSE ①  07:00 ~ 10:15</small><h1>부산역의 아침</h1><p>따뜻한 국밥으로 시작</p></header><main>
+<div class="tl"><div class="it"><div class="t">07:00</div><div class="b"><div class="h">부산역 도착</div><div class="d">짐을 챙겨 역 앞으로 나옵니다.</div></div></div><div class="it"><div class="t">07:15</div><div class="b"><div class="h">아침: 대건명가 돼지국밥</div><div class="d">아침 7시부터 문을 엽니다. 아이 그릇은 다대기를 빼 달라고 하세요.</div></div></div><div class="it"><div class="t">08:15</div><div class="b"><div class="h">차이나타운 짧은 산책</div><div class="d">바람이 차면 바로 실내로 들어갑니다.</div></div></div><div class="it"><div class="t">09:00</div><div class="b"><div class="h">부산역 대합실에서 휴식</div><div class="d">10:15 택시를 타기 전까지 몸을 녹입니다.</div></div></div></div>
+<div class="card"><h3>대건명가 돼지국밥</h3><table class="kv"><tr><td>주소</td><td>부산 동구 중앙대로 232</td></tr><tr><td>영업</td><td>07:00~22:00</td></tr><tr><td>전화</td><td>051-467-1119</td></tr><tr><td>가격</td><td>돼지국밥 10,500원 · 순대국밥 11,000원</td></tr><tr><td>예상 비용</td><td>둘이 약 2만 1천 원</td></tr></table></div></main><footer><span>부산여행가이드</span><span>6</span></footer></section><section class="page d1"><header><small>COURSE ②  10:15 ~ 11:45</small><h1>초량 언덕의 카페</h1><p>과일샌드와 우유음료로 쉬어가기</p></header><main>
+<div class="tl"><div class="it"><div class="t">10:15</div><div class="b"><div class="h">부산역 → 초량 택시 (약 10분)</div><div class="d">오르막이라 걷지 않고 택시를 탑니다.</div></div></div><div class="it"><div class="t">10:30</div><div class="b"><div class="h">카페: 초량1941</div><div class="d">과일샌드와 우유음료로 유명합니다.</div></div></div><div class="it"><div class="t">11:30</div><div class="b"><div class="h">점심 식당으로 출발</div><div class="d">11:45 점심에 맞춰 택시로 내려갑니다.</div></div></div></div>
+<div class="card"><h3>초량1941</h3><table class="kv"><tr><td>주소</td><td>부산 동구 망양로 533-5</td></tr><tr><td>영업</td><td>10:30~18:00, 라스트오더 17:30</td></tr><tr><td>전화</td><td>051-462-7774</td></tr><tr><td>메뉴</td><td>타마고산도·과일산도 6,500원부터<br>우유음료 6,000원부터</td></tr><tr><td>예상 비용</td><td>둘이 2만~2만 7천 원</td></tr></table></div>
+<div class="note red"><b>아이 알레르기</b> 우유가 들어간 메뉴가 중심입니다.</div></main><footer><span>부산여행가이드</span><span>7</span></footer></section><section class="page d1"><header><small>COURSE ③  11:45 ~ 14:40</small><h1>점심 먹고 해운대로</h1><p>부산역 권역에서 바닷가로</p></header><main>
+<div class="tl"><div class="it"><div class="t">11:45</div><div class="b"><div class="h">점심: 영동밀면&돼지국밥</div><div class="d">겨울에는 아이에게 따뜻한 국밥을 권합니다.</div></div></div><div class="it"><div class="t">12:45</div><div class="b"><div class="h">부산역에서 지하철 출발</div><div class="d">1호선 → 서면 환승 → 2호선. 약 1시간 10분.</div></div></div><div class="it"><div class="t">14:00</div><div class="b"><div class="h">해운대 도착, 숙소에 짐 맡기기</div><div class="d">체크인 전 짐 보관은 예약할 때 요청합니다.</div></div></div><div class="it"><div class="t">14:40</div><div class="b"><div class="h">아쿠아리움으로</div><div class="d">다음 쪽에서 이어집니다.</div></div></div></div>
+<div class="card"><h3>영동밀면&돼지국밥</h3><table class="kv"><tr><td>주소</td><td>부산 동구 중앙대로209번길 12</td></tr><tr><td>영업</td><td>10:00~20:30, 라스트오더 20:10, 연중무휴</td></tr><tr><td>전화</td><td>0507-1466-8349</td></tr><tr><td>가격</td><td>물밀면(대) 8,000원 · 비빔밀면 6,500원 · 만두 6,000원</td></tr><tr><td>참고</td><td>4인 테이블, 주차 시설 없음</td></tr></table></div></main><footer><span>부산여행가이드</span><span>8</span></footer></section><section class="page d1"><header><small>COURSE ④  14:40 ~ 17:15</small><h1>씨라이프 부산 아쿠아리움</h1><p>1일차의 메인, 겨울에도 따뜻한 실내</p></header><main>
+<div class="tl"><div class="it"><div class="t">14:40</div><div class="b"><div class="h">입장·관람</div><div class="d">주말 10:00~20:00, 입장 마감 19:00.</div></div></div><div class="it"><div class="t">관람 중</div><div class="b"><div class="h">원하면 체험 추가</div><div class="d">상어 투명보트, 먹이주기 등(별도 요금).</div></div></div><div class="it"><div class="t">17:15</div><div class="b"><div class="h">택시로 마린시티 이동</div></div></div></div>
+<div class="card"><h3>이용 정보</h3><table class="kv"><tr><td>주소</td><td>부산 해운대구 해운대해변로 266</td></tr><tr><td>운영</td><td>주말 10:00~20:00 (입장 마감 19:00)<br>평일 10:00~19:00 (입장 마감 18:00)</td></tr><tr><td>전화</td><td>051-740-1700</td></tr><tr><td>요금</td><td>어린이 현장 27,500원 · 성인 32,000원 안팎<br>온라인 예매는 할인 (어린이 19,000원부터)</td></tr><tr><td>준비물</td><td>아이 나이 확인 서류</td></tr></table></div>
+<div class="note "><b>예매 팁</b> 공식 홈페이지나 예매처에서 미리 사면 현장보다 저렴합니다.</div></main><footer><span>부산여행가이드</span><span>9</span></footer></section><section class="page d1"><header><small>COURSE ⑤  17:15 ~ 20:00</small><h1>마린시티 카페와 저녁</h1><p>바다를 보고, 따뜻한 복국으로</p></header><main>
+<div class="tl"><div class="it"><div class="t">17:15</div><div class="b"><div class="h">카페: 모모스커피 마린시티점</div><div class="d">바다·광안대교 전망. 대기가 있을 수 있습니다.</div></div></div><div class="it"><div class="t">18:45</div><div class="b"><div class="h">저녁: 금수복국 해운대 본점</div><div class="d">맑은 지리는 아이도 먹기 좋습니다.</div></div></div><div class="it"><div class="t">20:00</div><div class="b"><div class="h">택시로 숙소 복귀</div><div class="d">1일차 끝. 푹 쉬세요.</div></div></div></div>
+<div class="card"><h3>모모스커피 마린시티점</h3><table class="kv"><tr><td>주소</td><td>부산 해운대구 마린시티1로 91, 1층</td></tr><tr><td>영업</td><td>08:00~20:00 · 051-715-7034</td></tr><tr><td>가격</td><td>아메리카노 6,000원 · 카페라떼 6,800원</td></tr></table></div>
+<div class="card"><h3>금수복국 해운대 본점</h3><table class="kv"><tr><td>주소</td><td>부산 해운대구 중동1로43번길 23</td></tr><tr><td>영업</td><td>24시간 연중무휴 · 051-742-3600</td></tr><tr><td>가격</td><td>은복국 15,000원 · 밀복국 22,000원</td></tr></table></div></main><footer><span>부산여행가이드</span><span>10</span></footer></section><section class="page d2"><header><small>DAY 2 · SUN</small><h1>2일차 전체 시간표</h1><p>전망대에 오르고, 바다를 보고, 집으로</p></header><main>
+<table class="sched"><tr><th>시간</th><th>일정</th><th>이동</th><th>쪽</th></tr><tr><td>08:30</td><td><b>아침</b> 오복돼지국밥</td><td>해운대 구남로</td><td>12</td></tr><tr><td>10:00</td><td><b>관광</b> 부산 엑스더스카이</td><td>도보·택시</td><td>12</td></tr><tr><td>11:45</td><td><b>점심</b> 해운대31cm해물칼국수</td><td>택시 권장</td><td>13</td></tr><tr><td>12:50</td><td><b>카페</b> 엣지993 (달맞이길)</td><td>택시</td><td>13</td></tr><tr><td>14:00</td><td>숙소 짐 찾기, 해운대역 출발</td><td>지하철 약 1시간 10분</td><td>14</td></tr><tr><td>15:15</td><td>부산역 또는 사상터미널 도착</td><td>—</td><td>14</td></tr><tr><td>16:00~</td><td>예매한 기차·버스로 귀가</td><td>—</td><td>14</td></tr></table>
+<div class="note red"><b>가장 중요한 시각</b> <b>14:00</b>에는 해운대에서 출발하세요.</div></main><footer><span>부산여행가이드</span><span>11</span></footer></section><section class="page d2"><header><small>COURSE ⑥  08:30 ~ 11:30</small><h1>아침 식사와 100층 전망대</h1><p>날씨에 상관없이 즐기는 실내 전망</p></header><main>
+<div class="tl"><div class="it"><div class="t">08:30</div><div class="b"><div class="h">아침: 오복돼지국밥</div><div class="d">해운대 번화가 구남로에 있습니다.</div></div></div><div class="it"><div class="t">10:00</div><div class="b"><div class="h">부산 엑스더스카이</div><div class="d">해운대 바다를 100층 높이에서 내려다봅니다. 유리바닥 체험.</div></div></div><div class="it"><div class="t">11:30</div><div class="b"><div class="h">점심 식당으로</div></div></div></div>
+<div class="card"><h3>오복돼지국밥</h3><table class="kv"><tr><td>주소</td><td>부산 해운대구 구남로 15</td></tr><tr><td>영업</td><td>아침 식사 가능 (24시간 영업 안내)</td></tr><tr><td>전화</td><td>051-731-1488</td></tr><tr><td>가격</td><td>돼지국밥 10,000원 안팎</td></tr></table></div>
+<div class="card"><h3>부산 엑스더스카이</h3><table class="kv"><tr><td>주소</td><td>부산 해운대구 달맞이길 30</td></tr><tr><td>운영</td><td>10:00~21:00 (매표 마감 20:30), 연중무휴</td></tr><tr><td>전화</td><td>051-731-0099</td></tr><tr><td>요금</td><td>성인 27,000원 · 어린이(36개월~12세) 24,000원</td></tr></table></div></main><footer><span>부산여행가이드</span><span>12</span></footer></section><section class="page d2"><header><small>COURSE ⑦  11:45 ~ 14:00</small><h1>칼국수와 달맞이길 바다뷰</h1><p>여행의 마지막 풍경</p></header><main>
+<div class="tl"><div class="it"><div class="t">11:45</div><div class="b"><div class="h">점심: 해운대31cm해물칼국수</div><div class="d">해운대 전통시장 안에 있습니다.</div></div></div><div class="it"><div class="t">12:50</div><div class="b"><div class="h">택시로 달맞이길 → 카페: 엣지993</div><div class="d">루프탑과 바다 전망을 즐깁니다.</div></div></div><div class="it"><div class="t">13:40</div><div class="b"><div class="h">카페에서 출발</div><div class="d">숙소로 돌아가 짐을 챙깁니다.</div></div></div><div class="it"><div class="t">14:00</div><div class="b"><div class="h">해운대역에서 출발</div></div></div></div>
+<div class="card"><h3>해운대31cm해물칼국수 직영점</h3><table class="kv"><tr><td>주소</td><td>부산 해운대구 구남로41번길 46</td></tr><tr><td>전화</td><td>051-521-3434</td></tr><tr><td>가격</td><td>해물칼국수 11,000원</td></tr><tr><td>참고</td><td>해산물 알레르기 확인</td></tr></table></div>
+<div class="card"><h3>엣지993</h3><table class="kv"><tr><td>주소</td><td>부산 해운대구 달맞이길62번길 78</td></tr><tr><td>영업</td><td>22:00까지</td></tr><tr><td>전화</td><td>051-703-9930</td></tr><tr><td>가격</td><td>슈페너 7,000원 · 나나라떼 7,500원</td></tr></table></div></main><footer><span>부산여행가이드</span><span>13</span></footer></section><section class="page d2"><header><small>COURSE ⑧  14:00 ~</small><h1>집으로 가는 길</h1><p>여유 있게 도착하기</p></header><main>
+<div class="tl"><div class="it"><div class="t">14:00</div><div class="b"><div class="h">숙소에서 짐 찾고 출발</div><div class="d">해운대역에서 2호선을 탑니다.</div></div></div><div class="it"><div class="t">15:15</div><div class="b"><div class="h">부산역 또는 사상터미널 도착</div><div class="d">화장실과 간식을 챙깁니다.</div></div></div><div class="it"><div class="t">16:00~</div><div class="b"><div class="h">귀가</div><div class="d">예매한 시각에 맞춰 탑승합니다.</div></div></div></div>
+<div class="card"><h3>부산역으로 갈 때 (기차)</h3><table class="kv"><tr><td>경로</td><td>해운대역 2호선 → 서면 환승 → 1호선 → 부산역</td></tr></table></div>
+<div class="card"><h3>사상터미널로 갈 때 (시외버스)</h3><table class="kv"><tr><td>경로</td><td>해운대역 2호선 → 사상역</td></tr></table></div>
+<h2>타기 전에</h2><ul class="chk"><li>승차권(모바일) 확인</li><li>아이 화장실 다녀오기</li><li>멀미약·물·간식</li><li>두고 온 짐 확인</li></ul></main><footer><span>부산여행가이드</span><span>14</span></footer></section><section class="page "><header><small>PLAN B · CAFE</small><h1>대안 카페 3곳</h1><p>일정에 맞춰 바꿔 가세요</p></header><main>
+<div class="card"><h3>① 브라운핸즈 백제 — 부산역 · 옛 병원 건물 카페</h3><table class="kv"><tr><td>주소</td><td>부산 동구 중앙대로209번길 16</td></tr><tr><td>영업</td><td>10:00~21:30</td></tr><tr><td>전화</td><td>051-464-0332</td></tr><tr><td>가격</td><td>아메리카노 6,300원 · 밀크티 7,800원</td></tr></table></div>
+<div class="card"><h3>② 오포르투 — 부산역 · 포르투갈 디저트</h3><table class="kv"><tr><td>주소</td><td>부산 동구 초량중로21번길 5-2</td></tr><tr><td>영업</td><td>11:00~17:00, <b class="r">화·수 휴무</b></td></tr><tr><td>가격</td><td>에그타르트 3,300원 · 라떼 5,000원</td></tr><tr><td>팁</td><td>점심 전후에 들르기 좋음</td></tr></table></div>
+<div class="card"><h3>③ 카페길 달맞이점 — 해운대 · 이른 아침 영업</h3><table class="kv"><tr><td>주소</td><td>부산 해운대구 좌동순환로433번길 15-1</td></tr><tr><td>영업</td><td>07:30~21:00</td></tr><tr><td>가격</td><td>베이글 6,900원부터</td></tr><tr><td>팁</td><td>식사 메뉴도 있음</td></tr></table></div></main><footer><span>부산여행가이드</span><span>15</span></footer></section><section class="page "><header><small>PLAN B · FOOD</small><h1>대안 식당</h1><p>줄이 길거나 문을 닫았을 때</p></header><main>
+<div class="card"><h3>① 안목 — 부산역</h3><table class="kv"><tr><td>주소</td><td>부산 동구 중앙대로214번길 3-10</td></tr><tr><td>영업</td><td>11:00~21:00</td></tr><tr><td>팁</td><td>대기가 긴 편. 예약 가능 여부 확인</td></tr></table></div>
+<div class="card"><h3>② 본전돼지국밥 — 부산역</h3><table class="kv"><tr><td>주소</td><td>부산 동구 중앙대로214번길 3-8</td></tr><tr><td>영업</td><td>09:00~20:30</td></tr><tr><td>전화</td><td>051-441-2946</td></tr></table></div>
+<div class="card"><h3>③ 초량밀면 — 부산역</h3><table class="kv"><tr><td>주소</td><td>부산 동구 중앙대로 225</td></tr><tr><td>영업</td><td>10:00~21:30</td></tr><tr><td>전화</td><td>051-462-1575</td></tr></table></div>
+<div class="card"><h3>④ 모녀주방 — 해운대 · 어린이 돈까스</h3><table class="kv"><tr><td>주소</td><td>부산 해운대구 해운대로76번길 16</td></tr><tr><td>영업</td><td>월~토 11:30~20:30, <b class="r">일요일 휴무</b></td></tr><tr><td>가격</td><td>어린이 돈까스 7,500원부터</td></tr></table></div></main><footer><span>부산여행가이드</span><span>16</span></footer></section><section class="page "><header><small>STAY</small><h1>숙소 안내</h1><p>해운대 권역 2곳 · 요금은 날짜별로 다름</p></header><main>
+<table class="cmp"><tr><th></th><th>신라스테이 해운대</th><th>디오브 해운대</th></tr><tr><td>주소</td><td>해운대구 해운대로570번길 46</td><td>해운대구 구남로21번길 6</td></tr><tr><td>위치</td><td>해수욕장 도보 약 3분</td><td>해운대역 도보 약 3분</td></tr><tr><td>참고 요금</td><td>1박 10만 원대부터</td><td>1박 평균 약 17만 원</td></tr><tr><td>아이</td><td>소아 1인 무료 패키지<br>소인 조식 19,000원</td><td>7세 이상 추가 22,000원<br>(침구 포함)</td></tr><tr><td>체크인</td><td>15:00</td><td>15:00 (비대면)</td></tr><tr><td>장점</td><td>위치와 가성비</td><td>번화가, 루프탑 수영장</td></tr></table>
+<h2>어떤 곳을 고를까</h2>
+<ul class="chk"><li><b>조용하고 편하게</b> — 신라스테이 해운대</li><li><b>먹거리와 번화가 가까이</b> — 디오브 해운대</li></ul>
+<div class="note "><b>예약 때 확인</b> 아이 포함 총액, 체크인 전 짐 보관, 패키지 적용 날짜, 수영장 운영 여부.</div></main><footer><span>부산여행가이드</span><span>17</span></footer></section><section class="page "><header><small>BUDGET</small><h1>여행 예산</h1><p>어른 1 + 초등학생 1 기준</p></header><main>
+<div class="total"><small>예상 총액 (부산 왕복 교통비 제외)</small><b>약 40만 ~ 60만 원</b></div>
+<h2>항목별</h2>
+<table class=""><tr><th>항목</th><th>금액</th></tr><tr><td>식사·카페</td><td>약 16만~17만 원</td></tr><tr><td>입장료 (아쿠아리움·전망대)</td><td>약 11만 원 (현장가 기준)</td></tr><tr><td>지하철·택시</td><td>약 3만~4만 원</td></tr><tr><td>숙박 1박</td><td>약 10만~28만 원</td></tr></table>
+<h2>식사·카페 상세</h2>
+<table class=""><tr><th>1일차</th><th>금액</th><th>2일차</th><th>금액</th></tr><tr><td>대건명가</td><td>2.1만</td><td>오복돼지국밥</td><td>2.0만</td></tr><tr><td>초량1941</td><td>2.0~2.7만</td><td>해물칼국수</td><td>2.2만</td></tr><tr><td>영동밀면</td><td>1.6~2.0만</td><td>엣지993</td><td>1.5만</td></tr><tr><td>모모스커피</td><td>1.3만</td><td></td><td></td></tr><tr><td>금수복국</td><td>3.0만</td><td></td><td></td></tr></table>
+<div class="note "><b>절약 팁</b> 입장권은 온라인 예매를 이용하세요. 주말·연휴에는 숙박비가 더 오를 수 있습니다.</div></main><footer><span>부산여행가이드</span><span>18</span></footer></section><section class="page "><header><small>CHECKLIST</small><h1>체크리스트</h1><p>출발 전에 하나씩 지워 보세요</p></header><main>
+<h2>예약·확인</h2><ul class="chk"><li>부산 왕복 기차·버스 예매</li><li>해운대 숙소 예약 (아이 요금·짐 보관)</li><li>아쿠아리움 온라인 예매</li><li>엑스더스카이 운영 확인·예매</li><li>식당·카페 영업시간 전화 확인</li></ul>
+<h2>짐 챙기기</h2><ul class="chk"><li>교통카드</li><li>방한복·장갑·목도리·핫팩</li><li>아이 상비약·멀미약</li><li>아이 나이 확인 서류</li><li>보조배터리·충전기</li><li>갈아입을 옷</li></ul>
+<h2>이럴 땐 이렇게</h2><table class=""><tr><th>상황</th><th>대응</th></tr><tr><td>아이가 지침</td><td>카페를 건너뛰고 일찍 숙소로</td></tr><tr><td>날씨가 나쁨</td><td>산책 생략, 택시 이용</td></tr><tr><td>흐려서 전망이 안 보임</td><td>아쿠아리움 시간을 늘리거나 카페에서 휴식</td></tr><tr><td>식당 대기가 김</td><td>16쪽의 대안 식당으로</td></tr></table></main><footer><span>부산여행가이드</span><span>19</span></footer></section><section class="page "><header><small>CONTACTS</small><h1>연락처·주소·출처</h1><p>택시에서 보여주거나 전화할 때</p></header><main>
+<table class=""><tr><th>장소</th><th>주소 (부산)</th><th>전화</th></tr><tr><td>대건명가</td><td>동구 중앙대로 232</td><td>051-467-1119</td></tr><tr><td>초량1941</td><td>동구 망양로 533-5</td><td>051-462-7774</td></tr><tr><td>영동밀면</td><td>동구 중앙대로209번길 12</td><td>0507-1466-8349</td></tr><tr><td>아쿠아리움</td><td>해운대구 해운대해변로 266</td><td>051-740-1700</td></tr><tr><td>모모스커피</td><td>해운대구 마린시티1로 91</td><td>051-715-7034</td></tr><tr><td>금수복국</td><td>해운대구 중동1로43번길 23</td><td>051-742-3600</td></tr><tr><td>오복돼지국밥</td><td>해운대구 구남로 15</td><td>051-731-1488</td></tr><tr><td>엑스더스카이</td><td>해운대구 달맞이길 30</td><td>051-731-0099</td></tr><tr><td>해물칼국수</td><td>해운대구 구남로41번길 46</td><td>051-521-3434</td></tr><tr><td>엣지993</td><td>해운대구 달맞이길62번길 78</td><td>051-703-9930</td></tr></table>
+<h2>주요 참고</h2><div class="links"><a href="https://map.kakao.com/">카카오맵 (주소 확인)</a><a href="https://www.visitsealife.com/busan/">씨라이프 부산 공식</a><a href="https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=33642">엑스더스카이 (VisitKorea)</a><a href="https://www.visitbusan.net/">비짓부산</a><a href="https://www.diningcode.com/">다이닝코드</a><a href="https://www.siksinhot.com/">식신</a></div>
+<p class="small">요금·영업시간은 바뀔 수 있으며 정확성을 보증하지 않습니다. 소개한 업체로부터 대가를 받지 않았습니다.</p><div class="bye">즐거운 부산 여행 되세요!</div></main><footer><span>부산여행가이드</span><span>20</span></footer></section>
+<script>
+document.querySelectorAll('.page:not(.cover)').forEach((s,i)=>{const m=s.querySelector('main');const f=s.querySelector('footer');let z=1;while(z<1.3){m.style.zoom=z+0.02;if(m.getBoundingClientRect().bottom>f.getBoundingClientRect().top-12){m.style.zoom=z;break;}z+=0.02;}const gap=z;m.style.height=((f.getBoundingClientRect().top-m.getBoundingClientRect().top-12)/z)+'px';document.body.dataset['p'+(i+2)]=Math.round(gap)+','+(m.scrollHeight-m.clientHeight);});
+</script></body></html>
